@@ -15,8 +15,7 @@ from atlassian import Confluence
 from bs4 import BeautifulSoup
 from requests_ratelimiter import LimiterSession
 from requests.packages.urllib3.exceptions import InsecureRequestWarning
-from random_user_agent.user_agent import UserAgent
-from random_user_agent.params import SoftwareName, OperatingSystem
+from fake_useragent import UserAgent
 
 # disable annoying insecure requests warnings
 requests.packages.urllib3.disable_warnings(InsecureRequestWarning)
@@ -168,9 +167,7 @@ def main(
     rate_limited_session = LimiterSession(per_second=rate_limit)
 
     if not user_agent:
-        user_agent = UserAgent(
-            software_names=SoftwareName.CHROME.value, limit=100
-        ).get_random_user_agent()
+        user_agent = UserAgent().random
     logger.debug("Using User Agent: " + user_agent)
     rate_limited_session.headers.update({"User-Agent": user_agent})
 
