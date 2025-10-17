@@ -16,7 +16,7 @@ setup(
         "beautifulsoup4>=4",
         "requests-ratelimiter",
         "clize>=5",
-        "random-user-agent>=1",
+        "fake-useragent",
         "readchar",
         "PySocks>=1",
     ],

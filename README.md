@@ -43,7 +43,7 @@ The default `dict.txt` file was taken from from [Conf-Thief](https://raw.githubu
 
 * Search for provided keywords
 * Handle rate limiting by itself, as long as the returned status code equals `HTTP 429`, or specify max requests per second in CLI
-* The user agent is randomized
+* The user agent is randomized using fake-useragent
 * Proxying is supported either via HTTP or socks. See cli help for examples
 * Custom CQL
 * SSL/TLS checks are disabled by default
